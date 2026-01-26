@@ -35,7 +35,7 @@ public class TestGame {
         OperatorFactory factory = new OperatorFactory();
 
         for (int i = 0; i < 10; i++) {
-            MathOperation operator = OperatorFactory.getGetOperator(factory.getRandomOperator());
+            MathOperation operator = OperatorFactory.getOperator(factory.getRandomOperator());
             Assertions.assertNotNull(operator, "Operator should not be null.");
         }
     }
