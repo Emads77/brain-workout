@@ -5,6 +5,7 @@ import example.operations.MathOperation;
 import example.operations.Subtraction;
 
 import java.util.*;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class OperatorFactory {
     private static final Map<String, MathOperation> operators = new HashMap<>();
@@ -12,28 +13,23 @@ public class OperatorFactory {
         operators.put("+", new Addition());
         operators.put("-",new Subtraction());
     }
-    Random random= new Random();
+    private static final List<String> OPERATOR_KEYS = List.copyOf(operators.keySet());
 
-    public static MathOperation getGetOperator(String operator) {
-        return operators.getOrDefault(operator,null);
+    public static MathOperation getOperator(String operator) {
+        MathOperation op = operators.get(operator);
+        if(op== null){
+            throw new IllegalArgumentException("Unknown operator: " + operator);
+        }
+        return op;
     }
 
-    public static String[] operatorsSymbol() {
+    public static String[] getAvailableOperators() {
         return operators.keySet().toArray(String[]::new);
     }
 
-    public String getRandomOperator() {
-        List<String> operatorKeys = new ArrayList<>(operators.keySet());
-        int randomIndex = random.nextInt(operatorKeys.size());
-        return operatorKeys.get(randomIndex);
+    public static String getRandomOperator() {
+        int randomIndex = ThreadLocalRandom.current().nextInt(OPERATOR_KEYS.size());
+        return OPERATOR_KEYS.get(randomIndex);
     }
-
-   public static String getRandomOperatorStream(){
-        return operators.keySet()
-                .stream()
-                .skip(new Random().nextInt(operators.size()))
-                .findFirst()
-                .orElse(null);
-   }
 
 }

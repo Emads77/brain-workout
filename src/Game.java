@@ -22,31 +22,31 @@ public class Game {
     public void start() {
         boolean isRunning = true;
 
-        while (isRunning) {
-            int randomNum1 = randomNumberGenerator.getRandomNum(500);
-            int randomNum2 = randomNumberGenerator.getRandomNum(1000);
-            MathOperation getOperator = OperatorFactory.getGetOperator(operatorFactory.getRandomOperator());
+            while (isRunning) {
+                int randomNum1 = randomNumberGenerator.getRandomNum(500);
+                int randomNum2 = randomNumberGenerator.getRandomNum(1000);
+                MathOperation getOperator = OperatorFactory.getOperator(operatorFactory.getRandomOperator());
 
-            userInterface.displayQuestion(randomNum1, getOperator.getOperationSymbol(), randomNum2);
+                userInterface.displayQuestion(randomNum1, getOperator.getOperationSymbol(), randomNum2);
 
 
-            int userAnswer = userInterface.getUserInput();
-            int correctAnswer = getOperator.calculate(randomNum1, randomNum2);
+                int userAnswer = userInterface.getUserInput();
+                int correctAnswer = getOperator.calculate(randomNum1, randomNum2);
 
-            if (evaluateAnswer(userAnswer, correctAnswer)) {
-                userInterface.displayCorrect();
-                score++;
-            } else {
-                userInterface.displayGameOver(score);
-                userInterface.displayCorrectAnswer(correctAnswer);
-                userInterface.promptToContinue();
-                if (!userInterface.replyToContinue()) {
-                    isRunning = false;
+                if (evaluateAnswer(userAnswer, correctAnswer)) {
+                    userInterface.displayCorrect();
+                    score++;
+                } else {
+                    userInterface.displayGameOver(score);
+                    userInterface.displayCorrectAnswer(correctAnswer);
+                    userInterface.promptToContinue();
+
+                    if (!userInterface.replyToContinue()) {
+                        isRunning = false;
+                    }
                 }
+
             }
-
-        }
-
     }
 
     public boolean evaluateAnswer(int answer, int result) {
