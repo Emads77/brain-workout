@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Workout - Math Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🧠 Brain Workout</h1>
+        <p class="subtitle">Warm up your brain with quick math!</p>
+    </header>
+
+    <div class="game-area">
+        <!-- Score Display -->
+        <div class="score-box">
+            <span class="score-label">Score:</span>
+            <span id="score" class="score-value">0</span>
+        </div>
+
+        <!-- Question Display -->
+        <div class="question-box" id="questionBox">
+            <p id="question" class="question-text">Click "Start Game" to begin!</p>
+        </div>
+
+        <!-- Answer Input -->
+        <div class="input-box" id="inputBox" style="display: none;">
+            <label for="answerInput"></label><input
+                    type="number"
+                    id="answerInput"
+                    placeholder="Your answer"
+                    autofocus
+            >
+            <button id="submitBtn" class="btn btn-primary">Submit</button>
+        </div>
+
+        <!-- Feedback Display -->
+        <div class="feedback" id="feedback"></div>
+
+        <!-- Start/Restart Button -->
+        <div class="controls">
+            <button id="startBtn" class="btn btn-success">Start Game</button>
+            <button id="restartBtn" class="btn btn-warning" style="display: none;">Play Again</button>
+            <button id="quitBtn" class="btn btn-danger" style="display: none;">Quit</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>Made with ❤️ for brain training</p>
+    </footer>
+</div>
+
+<script src="App.js"></script>
+</body>
+</html>
