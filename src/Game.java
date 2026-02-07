@@ -24,7 +24,7 @@ public class Game {
 
             while (isRunning) {
                 int randomNum1 = randomNumberGenerator.getRandomNum(500);
-                int randomNum2 = randomNumberGenerator.getRandomNum(1000);
+                int randomNum2 = randomNumberGenerator.getRandomNum(500);
                 MathOperation getOperator = OperatorFactory.getOperator(operatorFactory.getRandomOperator());
 
                 userInterface.displayQuestion(randomNum1, getOperator.getOperationSymbol(), randomNum2);
