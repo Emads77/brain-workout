@@ -8,7 +8,7 @@ public class Game {
     private final UserInterface userInterface;
     OperatorFactory operatorFactory;
 
-    private int score = 0;
+    private int score;
 
 
     public Game(RandomNumberGenerator randomNumberGenerator, UserInterface userInterface, OperatorFactory operatorFactory) {

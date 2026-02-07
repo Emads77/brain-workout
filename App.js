@@ -114,7 +114,7 @@ class Game {
     generateQuestion() {
         // Generate random numbers (equivalent to your Java code)
         const num1 = this.randomNumberGenerator.getRandomNum(500);
-        const num2 = this.randomNumberGenerator.getRandomNum(1000);
+        const num2 = this.randomNumberGenerator.getRandomNum(500);
 
         // Get random operator
         const operatorSymbol = this.operatorFactory.getRandomOperator();
